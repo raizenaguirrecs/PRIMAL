@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111214" />
+  <link rel="icon" type="image/webp" href="assets/primal-logo.webp" />
+  <link rel="apple-touch-icon" href="assets/primal-logo.webp" />
+  <meta name="description" content="PRIMAL is an AI-powered fitness app that helps you train smarter, compete with friends, and earn rewards." />
+  <title>PRIMAL — Train. Compete. Evolve.</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101113;
+      --surface: #191a1d;
+      --surface-2: #202226;
+      --text: #f5f5f7;
+      --muted: #a1a1a8;
+      --line: rgba(255,255,255,.10);
+      --orange: #ff6a24;
+      --orange-2: #ff8b4d;
+      --shadow: 0 24px 80px rgba(0,0,0,.28);
+      --nav: rgba(16,17,19,.76);
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-2: #ededf0;
+      --text: #171719;
+      --muted: #696970;
+      --line: rgba(0,0,0,.10);
+      --orange: #f45b16;
+      --orange-2: #ff7b38;
+      --shadow: 0 24px 80px rgba(30,30,35,.10);
+      --nav: rgba(245,245,247,.82);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      letter-spacing: -.02em; transition: background .3s, color .3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, calc(100% - 44px)); margin: auto; }
+    .nav-wrap { position: fixed; inset: 0 0 auto; z-index: 20; backdrop-filter: blur(18px); background: var(--nav); border-bottom: 1px solid var(--line); }
+    nav { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: .12em; font-size: 17px; }
+    .brand-logo { width: 38px; height: 38px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; }
+    .nav-links { display: flex; gap: 27px; align-items: center; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle, .menu-toggle { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 50px; padding: 10px 13px; cursor: pointer; }
+    .menu-toggle { display: none; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; padding: 13px 20px; background: var(--orange); color: #17100c; font-size: 13px; font-weight: 800; border: 1px solid transparent; transition: transform .2s, box-shadow .2s, background .2s; cursor: pointer; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,106,36,.25); background: var(--orange-2); }
+    .button.secondary { color: var(--text); background: transparent; border-color: var(--line); }
+    .button.secondary:hover { border-color: var(--orange); box-shadow: none; }
+    .hero { min-height: 760px; padding: 160px 0 90px; display: grid; align-items: center; overflow: hidden; position: relative; }
+    .hero:before { content:""; position:absolute; width:650px; height:650px; border-radius:50%; background: radial-gradient(circle, rgba(255,106,36,.17), transparent 68%); right:-130px; top:80px; pointer-events:none; }
+    .hero-grid { display:grid; grid-template-columns: 1.05fr .95fr; align-items:center; gap:50px; position:relative; }
+    .eyebrow { color:var(--orange); font-size:11px; font-weight:900; letter-spacing:.22em; text-transform:uppercase; display:flex; align-items:center; gap:10px; }
+    .eyebrow:before { content:""; width:24px; height:2px; background:var(--orange); }
+    h1 { font-size: clamp(54px, 7vw, 94px); line-height:.92; letter-spacing:-.075em; margin:22px 0; font-weight:900; }
+    h1 span, .orange { color:var(--orange); }
+    .hero-copy { max-width:520px; color:var(--muted); font-size:17px; line-height:1.7; }
+    .hero-buttons { display:flex; gap:12px; flex-wrap:wrap; margin:30px 0 25px; }
+    .micro-note { font-size:11px; color:var(--muted); }
+    .visual-stage { min-height:500px; display:grid; place-items:center; position:relative; }
+    .glow { position:absolute; width:360px; height:360px; border-radius:50%; background:rgba(255,106,36,.12); filter:blur(55px); }
+    .hero-logo { position:absolute; width:118px; height:118px; object-fit:cover; border-radius:25px; border:1px solid rgba(255,106,36,.45); box-shadow:0 18px 50px rgba(0,0,0,.35); right:2px; bottom:28px; z-index:4; transform:rotate(7deg); }
+    .phone { position:relative; width:245px; height:490px; border:7px solid #393a3e; border-radius:38px; background:#101113; box-shadow:0 35px 90px rgba(0,0,0,.5); padding:17px 14px; transform:rotate(-7deg); z-index:2; }
+    .phone:before { content:""; position:absolute; width:78px; height:17px; border-radius:20px; background:#303136; top:8px; left:50%; transform:translateX(-50%); }
+    .phone-top { color:#aaa; font-size:9px; display:flex; justify-content:space-between; margin:13px 2px 25px; }
+    .app-label { color:#ff6a24; font-size:9px; letter-spacing:.2em; font-weight:900; }
+    .phone h3 { color:#fff; font-size:26px; line-height:1; margin:8px 0 17px; letter-spacing:-.06em; }
+    .stat-card { background:#202226; border:1px solid #33353a; border-radius:15px; padding:13px; margin:10px 0; color:#fff; }
+    .stat-card small { color:#999; font-size:9px; }
+    .stat-card strong { display:block; font-size:23px; margin-top:4px; }
+    .progress { height:5px; border-radius:9px; background:#414247; margin-top:11px; overflow:hidden; }
+    .progress i { display:block; width:72%; height:100%; background:#ff6a24; border-radius:9px; }
+    .mini-row { display:flex; gap:8px; }
+    .mini-row .stat-card { flex:1; }
+    .phone-bottom { display:flex; justify-content:space-around; color:#999; font-size:8px; margin-top:18px; }
+    .float-card { position:absolute; z-index:3; background:rgba(32,34,38,.92); border:1px solid rgba(255,255,255,.12); color:#fff; border-radius:17px; padding:14px 17px; box-shadow:var(--shadow); backdrop-filter:blur(12px); }
+    .float-card.one { right:0; top:105px; transform:rotate(5deg); }
+    .float-card.two { left:0; bottom:70px; transform:rotate(-4deg); }
+    @media (max-width:650px) { .hero-logo { width:88px; height:88px; right:0; bottom:25px; } }
+    .float-card strong { display:block; font-size:18px; }
+    .float-card small { color:#aaa; font-size:10px; }
+    section { padding:105px 0; }
+    .section-head { max-width:700px; margin-bottom:42px; }
+    .section-head h2 { font-size:clamp(36px,5vw,58px); line-height:1; letter-spacing:-.065em; margin:16px 0; }
+    .section-head p { color:var(--muted); font-size:16px; line-height:1.7; }
+    .feature-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .feature { background:var(--surface); border:1px solid var(--line); border-radius:23px; padding:24px; min-height:245px; transition:transform .25s, border .25s; }
+    .feature:hover { transform:translateY(-6px); border-color:rgba(255,106,36,.55); }
+    .feature-icon { width:44px; height:44px; display:grid; place-items:center; background:rgba(255,106,36,.12); color:var(--orange); border-radius:14px; font-size:21px; }
+    .feature h3 { margin:25px 0 9px; font-size:19px; }
+    .feature p { color:var(--muted); line-height:1.6; font-size:13px; margin:0; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .story-panel { background:linear-gradient(145deg,var(--surface),var(--surface-2)); border:1px solid var(--line); border-radius:28px; padding:35px; position:relative; overflow:hidden; }
+    .story-panel:after { content:"P"; position:absolute; right:10px; bottom:-95px; font-size:300px; line-height:1; color:rgba(255,106,36,.07); font-weight:950; pointer-events:none; }
+    .timeline { border-left:1px solid var(--line); margin:28px 0 0 7px; padding-left:25px; position:relative; }
+    .timeline-item { position:relative; margin:0 0 26px; }
+    .timeline-item:before { content:""; position:absolute; left:-31px; top:5px; width:11px; height:11px; background:var(--orange); border:3px solid var(--bg); border-radius:50%; }
+    .timeline-item strong { color:var(--orange); font-size:13px; }
+    .timeline-item p { color:var(--muted); font-size:13px; line-height:1.6; margin:6px 0 0; }
+    .rank-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .rank { background:var(--surface); border:1px solid var(--line); border-radius:19px; padding:22px 16px; text-align:center; }
+    .rank .number { color:var(--orange); font-size:11px; font-weight:900; letter-spacing:.15em; }
+    .rank h3 { font-size:16px; margin:10px 0 0; }
+    .rank p { color:var(--muted); font-size:11px; }
+    .showcase { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .screen-card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:18px 14px; }
+    .screen-art { height:180px; border-radius:14px; background:linear-gradient(145deg,#292b30,#111214); padding:14px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
+    .screen-art .tiny { font-size:8px; color:#aaa; letter-spacing:.15em; }
+    .screen-art .big { font-size:26px; font-weight:900; color:#fff; letter-spacing:-.06em; }
+    .screen-art .accent { color:#ff6a24; }
+    .screen-art .bar { height:7px; border-radius:9px; background:#444; overflow:hidden; }
+    .screen-art .bar:after { content:""; display:block; width:68%; height:100%; background:#ff6a24; }
+    .screen-card h3 { font-size:14px; margin:15px 0 6px; }
+    .screen-card p { font-size:11px; color:var(--muted); line-height:1.5; margin:0; }
+    .company-card { background:var(--surface); border:1px solid var(--line); border-radius:25px; padding:30px; }
+    .company-card p { color:var(--muted); font-size:14px; line-height:1.8; }
+    .audience { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .pill { padding:8px 12px; border:1px solid var(--line); border-radius:99px; font-size:11px; color:var(--muted); }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:stretch; }
+    .price-card { background:var(--surface); border:1px solid var(--line); border-radius:23px; padding:27px; display:flex; flex-direction:column; }
+    .price-card.featured { border-color:var(--orange); box-shadow:0 0 0 1px rgba(255,106,36,.18),var(--shadow); }
+    .price-card h3 { margin:0; font-size:18px; }
+    .price { font-size:39px; letter-spacing:-.07em; font-weight:900; margin:18px 0 5px; }
+    .price small { font-size:12px; color:var(--muted); letter-spacing:0; font-weight:500; }
+    .price-card p { color:var(--muted); font-size:12px; line-height:1.6; min-height:40px; }
+    .price-card ul { list-style:none; padding:0; margin:17px 0 25px; color:var(--muted); font-size:12px; line-height:2.3; flex:1; }
+    .price-card li:before { content:"✓"; color:var(--orange); margin-right:9px; font-weight:900; }
+    .download { text-align:center; background:linear-gradient(135deg,rgba(255,106,36,.16),transparent 65%),var(--surface); border:1px solid var(--line); border-radius:32px; padding:70px 25px; position:relative; overflow:hidden; }
+    .download h2 { font-size:clamp(42px,6vw,70px); line-height:.98; letter-spacing:-.07em; margin:18px 0; }
+    .download p { color:var(--muted); max-width:540px; margin:0 auto 25px; line-height:1.7; }
+    footer { padding:35px 0; border-top:1px solid var(--line); }
+    .footer-row { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .footer-links { display:flex; gap:18px; color:var(--muted); font-size:11px; }
+    .footer-note { color:var(--muted); font-size:10px; margin-top:22px; line-height:1.6; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @media (max-width:900px) {
+      .nav-links { gap:14px; }
+      .hero-grid,.split { grid-template-columns:1fr; }
+      .hero { padding-top:130px; }
+      .visual-stage { min-height:520px; }
+      .feature-grid { grid-template-columns:repeat(2,1fr); }
+      .showcase { grid-template-columns:repeat(3,1fr); }
+    }
+    @media (max-width:650px) {
+      .container { width:min(100% - 30px,1160px); }
+      nav { height:64px; }
+      .menu-toggle { display:inline-flex; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; padding:18px 22px 22px; background:var(--bg); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .nav-links.open { display:flex; }
+      .nav-actions .button { display:none; }
+      h1 { font-size:58px; }
+      .hero { min-height:auto; padding:125px 0 55px; }
+      .hero-copy { font-size:15px; }
+      .visual-stage { min-height:475px; transform:scale(.9); margin:-20px -20px; }
+      .phone { transform:rotate(-5deg) scale(.92); }
+      .float-card.one { right:-5px; }
+      .float-card.two { left:-5px; }
+      section { padding:75px 0; }
+      .feature-grid,.pricing-grid { grid-template-columns:1fr; }
+      .showcase { grid-template-columns:repeat(2,1fr); }
+      .rank-grid { grid-template-columns:repeat(2,1fr); }
+      .split { gap:30px; }
+      .story-panel,.company-card { padding:24px; }
+      .download { padding:55px 20px; }
+      .footer-row { align-items:flex-start; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home" aria-label="PRIMAL home"><img class="brand-logo" src="assets/primal-logo.webp" alt="PRIMAL flexing figure logo" /> PRIMAL</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#features">Features</a><a href="#about">Our Story</a><a href="#screens">App</a><a href="#pricing">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">☼ / ☾</button>
+        <a class="button" href="#download">Get the app ↗</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">The next era of fitness</div>
+          <h1>BUILT TO<br><span>EVOLVE.</span></h1>
+          <p class="hero-copy">Your goals. Your pace. Your evolution. Meet the fitness app that pairs an adaptive AI coach with game-inspired motivation — so every workout moves you forward.</p>
+          <div class="hero-buttons">
+            <a class="button" href="#download">Explore PRIMAL <span>↗</span></a>
+            <a class="button secondary" href="#features">Discover features</a>
+          </div>
+          <div class="micro-note">TRAIN SMARTER. STAY CONSISTENT. LEVEL UP.</div>
+        </div>
+        <div class="visual-stage reveal" aria-label="Illustrative PRIMAL app dashboard">
+          <div class="glow"></div>
+          <img class="hero-logo" src="assets/primal-logo.webp" alt="PRIMAL emblem" />
+          <div class="float-card one"><small>WEEKLY CONSISTENCY</small><strong>+24% <span class="orange">↗</span></strong></div>
+          <div class="phone">
+            <div class="phone-top"><span>9:41</span><span>● ● ●</span></div>
+            <div class="app-label">PRIMAL / HOME</div>
+            <h3>LET'S<br>GET TO<br><span style="color:#ff6a24">WORK.</span></h3>
+            <div class="stat-card"><small>TODAY'S WORKOUT</small><strong>Upper Body</strong><small>45 min · Strength</small><div class="progress"><i></i></div></div>
+            <div class="mini-row">
+              <div class="stat-card"><small>STREAK</small><strong>07 🔥</strong></div>
+              <div class="stat-card"><small>RANK</small><strong style="font-size:14px;color:#ff8b4d">ROOKIE</strong></div>
+            </div>
+            <div class="stat-card"><small>YOUR NEXT MILESTONE</small><strong>1,250 XP</strong></div>
+            <div class="phone-bottom"><span>⌂ HOME</span><span>✦ COACH</span><span>◎ ARENA</span><span>◈ YOU</span></div>
+          </div>
+          <div class="float-card two"><small>YOUR CURRENT RANK</small><strong>01 / ROOKIE</strong></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">One app. More ways to grow.</div>
+          <h2>YOUR TRAINING,<br><span class="orange">REIMAGINED.</span></h2>
+          <p>PRIMAL brings coaching, friendly competition, activity tracking and rewards together in one experience designed to keep you moving.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal"><div class="feature-icon">✦</div><h3>Primal Coach</h3><p>An adaptive AI coach that shapes your training around your goals, recovery, sleep, soreness and energy.</p></article>
+          <article class="feature reveal"><div class="feature-icon">♜</div><h3>Primal Arena</h3><p>Take on missions, unlock achievements and compete with friends, schools or barangays.</p></article>
+          <article class="feature reveal"><div class="feature-icon">⌁</div><h3>Primal Trails</h3><p>Track your runs and rides, explore local segments and challenge your own past performance.</p></article>
+          <article class="feature reveal"><div class="feature-icon">◇</div><h3>Primal Rewards</h3><p>Turn points into potential discounts on fitness equipment, supplements and memberships.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container split">
+        <div class="reveal">
+          <div class="eyebrow">The story behind the strength</div>
+          <h2 style="font-size:clamp(38px,5vw,60px);line-height:1;letter-spacing:-.065em">FROM A SIMPLE IDEA TO A <span class="orange">BIGGER MOVEMENT.</span></h2>
+          <p style="color:var(--muted);line-height:1.8;font-size:14px">PRIMAL started with a question: what if fitness felt less intimidating, more personal and a lot more rewarding? Five friends in Manila set out to build an experience that helps people stay consistent — one session at a time.</p>
+        </div>
+        <div class="story-panel reveal">
+          <div class="eyebrow">Brief history</div>
+          <div class="timeline">
+            <div class="timeline-item"><strong>2025 — THE BEGINNING</strong><p>Five friends in Manila noticed why many beginners leave the gym early: generic plans, slow progress and little encouragement. They began prototyping an adaptive AI coach paired with game-inspired workout rewards.</p></div>
+            <div class="timeline-item"><strong>2026 — THE LAUNCH</strong><p>Primal Technologies Inc. launched in Metro Manila, building relationships with partner gyms and growing through school and barangay challenges.</p></div>
+            <div class="timeline-item"><strong>TODAY — KEEP EVOLVING</strong><p>PRIMAL aims to help beginners and experienced lifters train thoughtfully, build consistency and stay motivated.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Inside the experience</div>
+          <h2>EVERYTHING YOU NEED.<br><span class="orange">ONE PLACE.</span></h2>
+          <p>Explore the five core areas of the PRIMAL app. These are illustrative product concepts, not screenshots of a released app.</p>
+        </div>
+        <div class="showcase">
+          <article class="screen-card reveal"><div class="screen-art"><span class="tiny">PRIMAL / HOME</span><div><div class="big">TODAY IS<br><span class="accent">YOUR DAY.</span></div><div class="bar"></div></div><span class="tiny">STREAK 07 · ROOKIE</span></div><h3>01 / Home</h3><p>Today's workout, streak and rank badge at a glance.</p></article>
+          <article class="screen-card reveal"><div class="screen-art"><span class="tiny">PRIMAL / COACH</span><div><div class="big">LET'S BUILD<br><span class="accent">YOUR PLAN.</span></div><div class="bar"></div></div><span class="tiny">ADAPTIVE AI COACH</span></div><h3>02 / Coach</h3><p>AI chat and a training plan that can adapt with you.</p></article>
+          <article class="screen-card reveal"><div class="screen-art"><span class="tiny">PRIMAL / ARENA</span><div><div class="big">PLAY THE<br><span class="accent">LONG GAME.</span></div><div class="bar"></div></div><span class="tiny">MISSIONS · LEAGUES</span></div><h3>03 / Arena</h3><p>Missions, leagues, achievements and friendly challenges.</p></article>
+          <article class="screen-card reveal"><div class="screen-art"><span class="tiny">PRIMAL / TRAILS</span><div><div class="big">OWN YOUR<br><span class="accent">DISTANCE.</span></div><div class="bar"></div></div><span class="tiny">GPS · GHOST RIVAL</span></div><h3>04 / Trails</h3><p>GPS runs, local segments and a Ghost Rival feature concept.</p></article>
+          <article class="screen-card reveal"><div class="screen-art"><span class="tiny">PRIMAL / REWARDS</span><div><div class="big">EFFORT<br><span class="accent">PAYS OFF.</span></div><div class="bar"></div></div><span class="tiny">POINTS · VOUCHERS</span></div><h3>05 / Rewards</h3><p>Points, vouchers and nearby partner gym offers.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container split">
+        <div class="reveal">
+          <div class="eyebrow">Level up as you grow</div>
+          <h2 style="font-size:clamp(38px,5vw,58px);line-height:1;letter-spacing:-.065em">EARN YOUR <span class="orange">RANK.</span></h2>
+          <p style="color:var(--muted);line-height:1.8">Every milestone is a reminder of the work you put in. Start where you are and progress at your own pace.</p>
+        </div>
+        <div class="rank-grid reveal">
+          <div class="rank"><div class="number">RANK 01</div><h3>Rookie</h3><p>Start your journey</p></div>
+          <div class="rank"><div class="number">RANK 02</div><h3>Iron Apprentice</h3><p>Build your foundation</p></div>
+          <div class="rank"><div class="number">RANK 03</div><h3>Barbell Knight</h3><p>Show your consistency</p></div>
+          <div class="rank"><div class="number">RANK 04</div><h3>Primal Master</h3><p>Own your evolution</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container split">
+        <div class="company-card reveal">
+          <div class="eyebrow">Who we are</div>
+          <h2 style="font-size:34px;letter-spacing:-.06em;margin:15px 0">PRIMAL TECHNOLOGIES INC.</h2>
+          <p>Primal Technologies Inc. is a Philippine fitness-technology company in the mobile app industry. We create tools that make training more personal, engaging and accessible — for students, young professionals, gym-goers and first-timers.</p>
+          <p>Our envisioned partner network includes gyms, certified coaches, schools, companies, and fitness supplement and equipment sellers.</p>
+          <div class="audience"><span class="pill">Students</span><span class="pill">Young professionals</span><span class="pill">Gym-goers</span><span class="pill">Beginners</span><span class="pill">Partner gyms</span></div>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">Designed around you</div>
+          <h2 style="font-size:clamp(38px,5vw,58px);line-height:1;letter-spacing:-.065em">START SIMPLE.<br><span class="orange">GROW STRONGER.</span></h2>
+          <p style="color:var(--muted);line-height:1.8;font-size:14px">New to training? Begin with the basics. As your experience grows — or after guidance from a qualified coach — more advanced training options can become available.</p>
+          <p style="color:var(--muted);line-height:1.8;font-size:14px">PRIMAL's product concept includes progressive overload, a Plateau Breaker, camera-based form feedback and plans that respond to recovery signals. These features should be used with appropriate safety checks and clear user consent.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Choose your journey</div>
+          <h2>YOUR GOALS.<br><span class="orange">YOUR PLAN.</span></h2>
+          <p>Start for free, then explore more tools when you're ready. These are projected prices and features, not live subscriptions.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card reveal"><h3>Free</h3><div class="price">₱0 <small>/ forever</small></div><p>A simple starting point for building consistency.</p><ul><li>Basic training plans</li><li>Limited AI coaching</li><li>Core progress tracking</li></ul><a class="button secondary" href="#download">Get started</a></article>
+          <article class="price-card featured reveal"><div class="eyebrow">Most flexible</div><h3>Plus</h3><div class="price">₱149 <small>/ month*</small></div><p>More guidance for your everyday training.</p><ul><li>Full AI coach concept</li><li>Meal-planning tools</li><li>Adaptive training plans</li></ul><a class="button" href="#download">Explore Plus</a></article>
+          <article class="price-card reveal"><h3>Pro</h3><div class="price">₱299 <small>/ month*</small></div><p>Deeper insights and added human guidance.</p><ul><li>Advanced analytics</li><li>Monthly human coach review</li><li>Expanded progress insights</li></ul><a class="button secondary" href="#download">Explore Pro</a></article>
+        </div>
+        <p class="micro-note" style="margin-top:18px">*Projected pricing only. Final plans, availability and included features may change.</p>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container">
+        <div class="download reveal">
+          <div class="eyebrow" style="justify-content:center">Your next chapter starts here</div>
+          <h2>READY TO<br><span class="orange">GO PRIMAL?</span></h2>
+          <p>Build consistency, celebrate progress and make every session count. Get ready to train with purpose.</p>
+          <div class="hero-buttons" style="justify-content:center;margin-bottom:12px">
+            <a class="button" href="mailto:hello@primal.example?subject=PRIMAL%20App%20Launch%20Updates">Get launch updates ↗</a>
+            <a class="button secondary" href="#features">Explore the app</a>
+          </div>
+          <div class="micro-note">APP STORE AND GOOGLE PLAY LINKS WILL BE ADDED WHEN THE APP IS PUBLISHED.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <a class="brand" href="#home"><img class="brand-logo" src="assets/primal-logo.webp" alt="PRIMAL flexing figure logo" /> PRIMAL</a>
+        <div class="footer-links"><a href="#about">About</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="mailto:hello@primal.example">Contact</a></div>
+        <span class="micro-note">© <span id="year"></span> PRIMAL TECHNOLOGIES INC.</span>
+      </div>
+      <p class="footer-note">PRIMAL is a fitness and wellness product concept. It is not medical advice and does not replace guidance from qualified healthcare or fitness professionals. AI-generated plans and camera-based feedback should be validated before public release. Company history, partnerships, app features and pricing shown here are based on the supplied concept and should be updated to reflect verified launch details. Replace placeholder contact and download links before publishing.</p>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('primal-theme');
+    if (savedTheme) root.setAttribute('data-theme', savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      if (next === 'dark') root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', next);
+      localStorage.setItem('primal-theme', next);
+    });
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
